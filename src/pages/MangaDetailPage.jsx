@@ -59,7 +59,7 @@ export default function MangaDetailPage() {
       <div className="flex flex-col sm:flex-row gap-6 mb-10">
         {/* Cover */}
         <div className="shrink-0 w-40 sm:w-48 mx-auto sm:mx-0">
-          <div className="aspect-[2/3] rounded-xl overflow-hidden bg-ink-100 dark:bg-ink-800 shadow-lg relative">
+          <div className="aspect-2/3 rounded-xl overflow-hidden bg-ink-100 dark:bg-ink-800 shadow-lg relative">
             <LazyImage
               src={manga.cover}
               alt={manga.title}
@@ -107,9 +107,8 @@ export default function MangaDetailPage() {
               </span>
             )}
             {manga.status && (
-              <span className={`flex items-center gap-1.5 ${
-                manga.status === 'Ongoing' ? 'text-emerald-500' : 'text-ink-400'
-              }`}>
+              <span className={`flex items-center gap-1.5 ${manga.status === 'Ongoing' ? 'text-emerald-500' : 'text-ink-400'
+                }`}>
                 <Activity size={13} />
                 {manga.status}
               </span>
@@ -201,12 +200,12 @@ export default function MangaDetailPage() {
               className={`btn-ghost border ${bookmarked
                 ? 'border-accent text-accent'
                 : 'border-ink-200 dark:border-ink-700'
-              }`}
+                }`}
             >
               {bookmarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
               {bookmarked ? 'Bookmarked' : 'Bookmark'}
             </button>
-            
+
             <CollectionDropdown manga={manga} />
           </div>
         </div>
@@ -253,7 +252,7 @@ function CollectionDropdown({ manga }) {
   const { collections, addToCollection, removeFromCollection } = useAppStore();
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
-  
+
   const collectionList = Object.values(collections);
 
   useEffect(() => {

@@ -29,7 +29,7 @@ export default function AnimeDetailPage() {
       {/* Main info */}
       <div className="flex flex-col sm:flex-row gap-6 mb-10">
         <div className="shrink-0 w-40 sm:w-56 mx-auto sm:mx-0">
-          <div className="aspect-[2/3] rounded-xl overflow-hidden bg-ink-100 dark:bg-ink-800 shadow-lg relative">
+          <div className="aspect-2/3 rounded-xl overflow-hidden bg-ink-100 dark:bg-ink-800 shadow-lg relative">
             <LazyImage
               src={getProxyUrl(anime.image)}
               alt={anime.title}
@@ -111,7 +111,7 @@ export default function AnimeDetailPage() {
             ({anime.episodes?.length || 0})
           </span>
         </h2>
-        
+
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
           {anime.episodes?.map((ep) => (
             <Link

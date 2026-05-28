@@ -48,14 +48,14 @@ export default function CharacterSection({ title, type = 'MANGA' }) {
               className="shrink-0 w-28 group/char cursor-pointer"
               onClick={() => setSelectedCharId(node.id)}
             >
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 shadow-sm group-hover/char:shadow-xl group-hover/char:-translate-y-1 transition-all duration-300">
+              <div className="relative aspect-3/4 rounded-2xl overflow-hidden mb-3 shadow-sm group-hover/char:shadow-xl group-hover/char:-translate-y-1 transition-all duration-300">
                 <img
                   src={node.image.large}
                   alt={node.name.full}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover/char:scale-110"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent opacity-0 group-hover/char:opacity-100 transition-opacity duration-300 flex items-end p-2">
+                <div className="absolute inset-0 bg-linear-to-t from-ink-950/80 via-transparent to-transparent opacity-0 group-hover/char:opacity-100 transition-opacity duration-300 flex items-end p-2">
                   <span className="text-[10px] font-bold text-white uppercase tracking-tighter truncate">
                     {role}
                   </span>
@@ -74,7 +74,7 @@ export default function CharacterSection({ title, type = 'MANGA' }) {
           ))}
         </div>
 
-        <div className="absolute top-0 right-0 bottom-0 w-12 bg-gradient-to-l from-ink-50 dark:from-ink-950 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity sm:block hidden" />
+        <div className="absolute top-0 right-0 bottom-0 w-12 bg-linear-to-l from-ink-50 dark:from-ink-950 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity sm:block hidden" />
       </div>
 
       {/* Character Detail Modal */}
@@ -106,7 +106,7 @@ export default function CharacterSection({ title, type = 'MANGA' }) {
               {/* Header (Sticky) */}
               <div className="p-6 pb-4 border-b border-ink-100 dark:border-ink-800 shrink-0">
                 <div className="flex items-center justify-between mb-1 pr-8">
-                  <Title level={3} className="!m-0 !text-ink-900 dark:!text-ink-50 !font-display !font-black !text-xl">
+                  <Title level={3} className="m-0! text-ink-900! dark:text-ink-50! font-display! font-black! text-xl!">
                     {detail.name}
                   </Title>
                   {detail.url && (
@@ -129,7 +129,7 @@ export default function CharacterSection({ title, type = 'MANGA' }) {
                   </div>
 
                   <Paragraph
-                    className="text-ink-600 dark:text-ink-400 !leading-relaxed font-body whitespace-pre-wrap !text-sm"
+                    className="text-ink-600 dark:text-ink-400 leading-relaxed! font-body whitespace-pre-wrap text-sm!"
                   >
                     {detail.about || "No biography available for this character."}
                   </Paragraph>

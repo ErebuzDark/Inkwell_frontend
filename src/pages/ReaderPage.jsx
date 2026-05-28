@@ -42,8 +42,11 @@ export default function ReaderPage() {
   const [autoScroll, setAutoScroll] = useState(false);
   const [autoScrollSpeed, setAutoScrollSpeed] = useState(readerSettings.autoScrollSpeed || 2);
   const [zoomEnabled, setZoomEnabled] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
   const scrollRef = useRef(null);
   const touchStart = useRef(null);
+  const lastScrollY = useRef(0);
+  const scrollUpDelta = useRef(0);
 
   const themeObj = READER_THEMES.find((t) => t.value === readerTheme) || READER_THEMES[0];
 
@@ -51,6 +54,31 @@ export default function ReaderPage() {
   useEffect(() => {
     setReaderSettings({ mode: readerMode, fitMode, rtl, readerTheme, autoScrollSpeed });
   }, [readerMode, fitMode, rtl, readerTheme, autoScrollSpeed, setReaderSettings]);
+
+  // Hide header on scroll-down; reveal on slight scroll-up (≥5px)
+  useEffect(() => {
+    const REVEAL_THRESHOLD = 5; // px of upward scroll needed to show header
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
+
+      if (delta > 0) {
+        // Scrolling down — hide and reset up-delta
+        scrollUpDelta.current = 0;
+        if (currentY > 60) setHeaderVisible(false);
+      } else {
+        // Scrolling up — accumulate upward distance
+        scrollUpDelta.current += Math.abs(delta);
+        if (scrollUpDelta.current >= REVEAL_THRESHOLD) {
+          setHeaderVisible(true);
+        }
+      }
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Save reading progress & mark chapter as read
   useEffect(() => {
@@ -249,8 +277,14 @@ export default function ReaderPage() {
         </div>
       )}
 
-      {/* Reader Toolbar */}
-      <header className={`sticky top-0 z-50 ${readerTheme === 'amoled' ? 'bg-black/95' : 'bg-ink-950/95'} backdrop-blur-md border-b border-ink-800`}>
+      {/* Reader Toolbar — fixed, hides on scroll-down, reveals on slight scroll-up */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 ${
+          readerTheme === 'amoled' ? 'bg-black/95' : 'bg-ink-950/95'
+        } backdrop-blur-md border-b border-ink-800 transition-transform duration-300 ease-in-out ${
+          headerVisible ? 'translate-y-0' : '-translate-y-full'
+        }`}
+      >
         <div className="max-w-4xl mx-auto px-4 h-12 flex items-center justify-between gap-3">
           {/* Left: Back + Title */}
           <div className="flex items-center gap-2 min-w-0">
@@ -384,46 +418,48 @@ export default function ReaderPage() {
             </div>
           </div>
         )}
+        {/* Chapter navigation top */}
+        <div className={`${readerTheme === 'amoled' ? 'bg-black/95' : 'bg-ink-950/95'} border-t border-ink-800`}>
+          <div className="max-w-4xl mx-auto px-4 py-2 flex items-center justify-between">
+            <button
+              onClick={() => prevChapter && goToChapter(prevChapter)}
+              disabled={!prevChapter}
+              className="flex items-center gap-1.5 text-xs font-mono text-ink-400 hover:text-ink-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            >
+              <ArrowLeft size={13} />
+              Previous
+            </button>
+
+            <select
+              value={chapterId}
+              onChange={(e) => {
+                const ch = allChapters.find((c) => c.id === e.target.value);
+                if (ch) goToChapter(ch);
+              }}
+              className="text-xs font-mono bg-ink-800 border border-ink-700 text-ink-300 rounded px-2 py-1
+                focus:outline-none focus:ring-1 focus:ring-accent/50"
+            >
+              {allChapters.map((ch) => (
+                <option key={ch.id} value={ch.id}>
+                  Ch. {ch.number}
+                </option>
+              ))}
+            </select>
+
+            <button
+              onClick={() => nextChapter && goToChapter(nextChapter)}
+              disabled={!nextChapter}
+              className="flex items-center gap-1.5 text-xs font-mono text-ink-400 hover:text-ink-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            >
+              Next
+              <ArrowRight size={13} />
+            </button>
+          </div>
+        </div>
       </header>
 
-      {/* Chapter navigation top */}
-      <div className={`${readerTheme === 'amoled' ? 'bg-black' : 'bg-ink-900'} border-b border-ink-800`}>
-        <div className="max-w-4xl mx-auto px-4 py-2 flex items-center justify-between">
-          <button
-            onClick={() => prevChapter && goToChapter(prevChapter)}
-            disabled={!prevChapter}
-            className="flex items-center gap-1.5 text-xs font-mono text-ink-400 hover:text-ink-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          >
-            <ArrowLeft size={13} />
-            Previous
-          </button>
-
-          <select
-            value={chapterId}
-            onChange={(e) => {
-              const ch = allChapters.find((c) => c.id === e.target.value);
-              if (ch) goToChapter(ch);
-            }}
-            className="text-xs font-mono bg-ink-800 border border-ink-700 text-ink-300 rounded px-2 py-1
-              focus:outline-none focus:ring-1 focus:ring-accent/50"
-          >
-            {allChapters.map((ch) => (
-              <option key={ch.id} value={ch.id}>
-                Ch. {ch.number}
-              </option>
-            ))}
-          </select>
-
-          <button
-            onClick={() => nextChapter && goToChapter(nextChapter)}
-            disabled={!nextChapter}
-            className="flex items-center gap-1.5 text-xs font-mono text-ink-400 hover:text-ink-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          >
-            Next
-            <ArrowRight size={13} />
-          </button>
-        </div>
-      </div>
+      {/* Spacer so fixed header doesn't overlap content */}
+      <div className="h-[84px] shrink-0" />
 
       {/* Pages */}
       <main className={`flex-1 flex flex-col items-center py-4 text-center ${themeObj.bg}`} ref={scrollRef}>

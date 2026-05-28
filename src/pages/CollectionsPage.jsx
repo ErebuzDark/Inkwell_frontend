@@ -79,7 +79,7 @@ export default function CollectionsPage() {
 
       {collectionList.length === 0 ? (
         <div className="py-20 bg-ink-50 dark:bg-ink-900/30 rounded-3xl border-2 border-dashed border-ink-200 dark:border-ink-800">
-           <EmptyState
+          <EmptyState
             icon={FolderOpen}
             title="Your library is empty"
             description="Create a collection to start organizing your favorites."
@@ -121,7 +121,7 @@ export default function CollectionsPage() {
                   {col.manga.map((manga) => (
                     <div key={manga.id} className="group relative">
                       <Link to={`/manga/${manga.id}`} className="block">
-                        <div className="aspect-[3/4] rounded-xl overflow-hidden bg-ink-100 dark:bg-ink-800 shadow-sm group-hover:shadow-xl transition-all duration-300">
+                        <div className="aspect-3/4 rounded-xl overflow-hidden bg-ink-100 dark:bg-ink-800 shadow-sm group-hover:shadow-xl transition-all duration-300">
                           <LazyImage
                             src={manga.cover}
                             alt={manga.title}

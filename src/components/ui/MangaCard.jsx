@@ -30,7 +30,7 @@ export default function MangaCard({ manga }) {
       className="group relative flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-ink-900/50 border border-ink-100 dark:border-ink-800/50 transition-all duration-300 hover:shadow-2xl hover:shadow-accent/5 hover:-translate-y-1"
     >
       {/* Cover Image Container */}
-      <div className="relative aspect-[3/4] overflow-hidden bg-ink-100 dark:bg-ink-800">
+      <div className="relative aspect-3/4 overflow-hidden bg-ink-100 dark:bg-ink-800">
         <LazyImage
           src={manga.cover}
           alt={manga.title}
@@ -38,7 +38,7 @@ export default function MangaCard({ manga }) {
         />
 
         {/* Overlay Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
         {/* Bookmark Action */}
         <button
@@ -90,15 +90,15 @@ export default function MangaCard({ manga }) {
           )}
         </div>
 
-        <h3 className="font-display font-bold text-sm text-ink-900 dark:text-ink-50 leading-tight line-clamp-2 min-h-[2.5rem] group-hover:text-accent transition-colors duration-200">
+        <h3 className="font-display font-bold text-sm text-ink-900 dark:text-ink-50 leading-tight line-clamp-2 min-h-10 group-hover:text-accent transition-colors duration-200">
           {manga.title}
         </h3>
 
         {manga.genres?.length > 0 && (
           <div className="flex items-center gap-1 overflow-hidden">
-             <p className="text-[10px] text-ink-400 dark:text-ink-500 font-medium truncate uppercase tracking-tight">
-                {manga.genres.slice(0, 3).join(' • ')}
-              </p>
+            <p className="text-[10px] text-ink-400 dark:text-ink-500 font-medium truncate uppercase tracking-tight">
+              {manga.genres.slice(0, 3).join(' • ')}
+            </p>
           </div>
         )}
       </div>
