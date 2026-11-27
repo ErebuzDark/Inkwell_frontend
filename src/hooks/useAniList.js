@@ -21,8 +21,8 @@ export function useAniListCharacters(title, type = 'MANGA') {
         if (!malId) return [];
 
         const charRes = await axios.get(`${JIKAN_BASE_URL}/${category}/${malId}/characters`);
-        
-        return (charRes.data?.data || []).slice(0, 12).map(item => ({
+
+        return (charRes.data?.data || []).map(item => ({
           role: item.role,
           node: {
             id: item.character.mal_id,

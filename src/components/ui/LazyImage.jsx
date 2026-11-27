@@ -1,7 +1,14 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
+import { resolveImageUrl } from '../../services/api.js';
 
 export default function LazyImage({ src, fallbackUrls = [], alt, className }) {
-  const [currentSrc, setCurrentSrc] = useState(src);
+  const resolvedSrc = useMemo(() => resolveImageUrl(src), [src]);
+  const resolvedFallbacks = useMemo(
+    () => (fallbackUrls || []).map(resolveImageUrl),
+    [fallbackUrls]
+  );
+
+  const [currentSrc, setCurrentSrc] = useState(resolvedSrc);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
   const [inView, setInView] = useState(false);
@@ -11,12 +18,12 @@ export default function LazyImage({ src, fallbackUrls = [], alt, className }) {
 
   // Sync currentSrc if src prop changes (e.g. navigation)
   useEffect(() => {
-    setCurrentSrc(src);
+    setCurrentSrc(resolvedSrc);
     setLoaded(false);
     setError(false);
     setFallbackIndex(-1);
     setIsInitialLoading(true);
-  }, [src]);
+  }, [resolvedSrc]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -34,9 +41,9 @@ export default function LazyImage({ src, fallbackUrls = [], alt, className }) {
 
   const handleError = () => {
     const nextIndex = fallbackIndex + 1;
-    if (nextIndex < fallbackUrls.length) {
+    if (nextIndex < resolvedFallbacks.length) {
       setFallbackIndex(nextIndex);
-      setCurrentSrc(fallbackUrls[nextIndex]);
+      setCurrentSrc(resolvedFallbacks[nextIndex]);
       // We don't reset loaded here, we wait for the next onLoad
       setLoaded(false);
     } else {

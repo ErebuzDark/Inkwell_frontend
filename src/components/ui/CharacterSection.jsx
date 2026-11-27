@@ -55,6 +55,7 @@ export default function CharacterSection({ title, type = 'MANGA' }) {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover/char:scale-110"
                   loading="lazy"
                 />
+                {node.image.large}  daqwdawdaw
                 <div className="absolute inset-0 bg-linear-to-t from-ink-950/80 via-transparent to-transparent opacity-0 group-hover/char:opacity-100 transition-opacity duration-300 flex items-end p-2">
                   <span className="text-[10px] font-bold text-white uppercase tracking-tighter truncate">
                     {role}
@@ -67,7 +68,7 @@ export default function CharacterSection({ title, type = 'MANGA' }) {
                   {node.name.full}
                 </h3>
                 <p className="text-[10px] text-ink-400 dark:text-ink-500 font-medium">
-                  {role === 'MAIN' ? 'Main' : 'Supporting'}
+                  {role}
                 </p>
               </div>
             </div>

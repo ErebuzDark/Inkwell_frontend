@@ -1,30 +1,37 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import { resolveImageUrl } from '../../services/api.js';
 
 /**
  * ZoomableImage — Wraps an image with pinch-to-zoom, wheel zoom, and drag-to-pan.
  * Uses CSS transform for smooth rendering.
  */
 export default function ZoomableImage({ src, fallbackUrls, alt, className = '' }) {
+  const resolvedSrc = useMemo(() => resolveImageUrl(src), [src]);
+  const resolvedFallbacks = useMemo(
+    () => (fallbackUrls || []).map(resolveImageUrl),
+    [fallbackUrls]
+  );
+
   const containerRef = useRef(null);
   const [scale, setScale] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef({ x: 0, y: 0 });
   const posStart = useRef({ x: 0, y: 0 });
-  const [imgSrc, setImgSrc] = useState(src);
+  const [imgSrc, setImgSrc] = useState(resolvedSrc);
   const [fallbackIdx, setFallbackIdx] = useState(0);
 
   // Reset on src change
   useEffect(() => {
     setScale(1);
     setPosition({ x: 0, y: 0 });
-    setImgSrc(src);
+    setImgSrc(resolvedSrc);
     setFallbackIdx(0);
-  }, [src]);
+  }, [resolvedSrc]);
 
   const handleImgError = () => {
-    if (fallbackUrls && fallbackIdx < fallbackUrls.length) {
-      setImgSrc(fallbackUrls[fallbackIdx]);
+    if (resolvedFallbacks && fallbackIdx < resolvedFallbacks.length) {
+      setImgSrc(resolvedFallbacks[fallbackIdx]);
       setFallbackIdx(fallbackIdx + 1);
     }
   };

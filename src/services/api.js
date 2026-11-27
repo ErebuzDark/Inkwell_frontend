@@ -92,7 +92,9 @@ export const getProxyUrl = (url, headers = null) => {
   // Resolve host
   let backendBase = import.meta.env.VITE_API_BASE_URL;
   if (!backendBase || backendBase === '/api') {
-    backendBase = window.location.origin.replace('5173', '3001');
+    backendBase = window.location.port === '8080'
+      ? 'http://localhost:3001'
+      : window.location.origin.replace('5173', '3001');
   }
   
   // Ensure absolute URL for proxy endpoint
@@ -102,4 +104,19 @@ export const getProxyUrl = (url, headers = null) => {
   const headersBase64 = headers ? safeBtoa(JSON.stringify(headers)) : '';
   
   return `${proxyEndpoint}?url=${encodeURIComponent(url)}&headers=${encodeURIComponent(headersBase64)}`;
+};
+
+/**
+ * Route MangaDex uploads URLs through the backend proxy so they don't hit
+ * MangaDex's browser-UA bot challenge redirect (/edge/challenge).
+ */
+export const resolveImageUrl = (url) => {
+  if (!url || typeof url !== 'string') return url;
+  if (url.startsWith('blob:') || url.startsWith('data:') || url.includes('/api/proxy')) {
+    return url;
+  }
+  if (/^https?:\/\/uploads\.mangadex\.org\b/i.test(url)) {
+    return getProxyUrl(url);
+  }
+  return url;
 };
